@@ -1,6 +1,6 @@
 # k-net-mac
 
-K0419 · 硬件地址格式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0419 · 硬件地址格式 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 IEEE 802 MAC-48 硬件地址解析（冒号/连字符/Cisco 点分格式）、单播/组播/广播与本地管理位分类及规范化输出。
 
@@ -11,7 +11,7 @@ IEEE 802 MAC-48 硬件地址解析（冒号/连字符/Cisco 点分格式）、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import net_mac;`：
 
 ```sh
-k add kense-labs/k-net-mac --version "^0.1.0"
+k add kense-labs/k-net-mac --version "^0.1.1"
 k lock
 k audit
 ```
