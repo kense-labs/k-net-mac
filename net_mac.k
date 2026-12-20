@@ -1,6 +1,6 @@
 namespace net_mac;
 import std;
-import .internal.core;
+import .internal.net_mac_core;
 
 struct MacResult {
     ok:          bool = false,
@@ -19,7 +19,7 @@ fn mac_diagnostic(rc: i64) -> const u8[:] {
 
 fn parse_mac(text: const u8[:], canonical: u8[>..]&) -> MacResult {
     var oct: i64[6] = [0; 6];
-    if !core::parse_octets(text, oct) {
+    if !net_mac_core::parse_octets(text, oct) {
         return MacResult { ok: false, rc: 1, .. };
     }
     let is_mcast = (oct[0] & 1) == 1;
@@ -29,7 +29,7 @@ fn parse_mac(text: const u8[:], canonical: u8[>..]&) -> MacResult {
         if oct[i] != 255 { is_bcast = false; }
     }
     let oui = (oct[0] << 16) | (oct[1] << 8) | oct[2];
-    core::format_canonical(oct, canonical);
+    net_mac_core::format_canonical(oct, canonical);
     return MacResult {
         ok:          true,
         rc:          0,
