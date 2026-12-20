@@ -21,5 +21,13 @@ fn main() {
     // 03: locally administered unicast replay
     let r4 = net_mac::parse_mac("02:42:ac:11:00:02", out);
     assert(r4.ok && !r4.multicast && r4.local_admin && out[..] == "02:42:ac:11:00:02");
+    // diagnostic coverage
+    assert(net_mac::mac_diagnostic(0) == "ok");
+    assert(net_mac::mac_diagnostic(1) == "invalid_mac_format");
+    assert(net_mac::mac_diagnostic(99) == "unknown_mac_error");
+    assert(net_mac::mac_diagnostic(-1) == "unknown_mac_error");
+    // edge coverage
+    let e3 = net_mac::parse_mac("00:11", keep);
+    assert(!e3.ok && e3.rc == 1);
     print("E2E OK");
 }
