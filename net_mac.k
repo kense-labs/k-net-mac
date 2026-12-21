@@ -11,13 +11,13 @@ struct MacResult {
     oui:         i64  = 0,
 }
 
-fn mac_diagnostic(rc: i64) -> const u8[:] {
+inline fn mac_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_mac_format"; }
     return "unknown_mac_error";
 }
 
-fn parse_mac(text: const u8[:], canonical: u8[>..]&) -> MacResult {
+inline fn parse_mac(text: const u8[:], canonical: u8[>..]&) -> MacResult {
     var oct: i64[6] = [0; 6];
     if !net_mac_core::parse_octets(text, oct) {
         return MacResult { ok: false, rc: 1, .. };
